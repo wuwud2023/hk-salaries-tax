@@ -1,0 +1,29 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+.dev.vars
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies and local build output (this site has no build step)
+node_modules/
+dist/
+.cache/
+
+# Cloudflare local tooling
+.wrangler/
