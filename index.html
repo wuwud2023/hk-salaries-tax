@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>香港薪俸稅與稅後工資計算器｜課稅年度 2026/27</title>
-    <meta name="description" content="香港薪俸稅與稅後工資計算器。第一個支援的課稅年度是 2026/27。結果僅供參考，並非稅務意見。計算只在訪客的瀏覽器內進行。">
+    <meta name="description" content="香港薪俸稅與稅後工資計算器，課稅年度 2026/27。在瀏覽器內計算應繳薪俸稅和稅後入息。結果僅供參考，並非稅務意見。數字不會上傳。">
     <meta name="theme-color" content="#1f4d3a">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -30,65 +30,480 @@
         <div>
           <h1>香港薪俸稅與<br>稅後工資計算器</h1>
           <p class="lede">
-            這個工具用來對照課稅年度 <span data-assessment-year>2026/27</span> 的薪俸稅與稅後工資。
-            計算只會在你的瀏覽器內進行，薪金與稅務資料不會上傳到伺服器。
-            現在是網站初版，尚未計算任何稅額。
+            輸入入息、強積金或認可職業退休計劃供款，以及常見免稅額和扣除，頁面會在你的瀏覽器內計算課稅年度
+            <span data-assessment-year>2026/27</span>
+            的應繳薪俸稅和稅後入息。薪金與稅務數字不會送到伺服器、分析工具或任何第三方。
           </p>
         </div>
         <aside class="year-card">
           <p class="year-kicker">課稅年度</p>
           <p class="year-figure" data-assessment-year>2026/27</p>
-          <p class="year-note">第一個支援的課稅年度。<br>其後年度會另行加入。</p>
+          <p class="year-note">免稅額按 2026年5月22日憲報刊登的款額計算。本頁只計算這個課稅年度。</p>
         </aside>
       </div>
 
       <div class="wrap">
         <aside class="notice" role="note">
-          <h2>結果僅供參考</h2>
+          <h2>結果僅供參考，並非稅務意見</h2>
           <p>
-            本工具日後顯示的結果只供參考，並不構成稅務意見、法律意見或報稅指示，也不能代替稅務局的正式評稅。
-            作報稅或財務決定前，請查閱稅務局公布的資料，或諮詢合資格的專業人士。
+            計算結果只供對照，不構成稅務意見、法律意見或報稅指示，也不能代替稅務局的評稅。你要自行判斷自己是否符合申索資格。作報稅或財務決定前，請查閱稅務局公布的資料，或諮詢合資格的專業人士。
+          </p>
+          <p>
+            2026/27 課稅年度的薪俸稅最後評稅沒有稅款寬減。寬減百分之百、每宗個案上限 3,000 元的措施只適用於 2025/26 的最後評稅。本工具不計算暫繳稅，也不會把寬減套用到 2026/27。
           </p>
         </aside>
 
-        <section class="grid" aria-label="本版說明">
+        <form id="calculator" class="calculator" autocomplete="off" novalidate>
+          <section class="panel" aria-labelledby="income-heading">
+            <p class="section-kicker">入息</p>
+            <h2 id="income-heading">你的應評稅入息</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="monthly">每月薪金（港元）</label>
+                <input id="monthly" inputmode="decimal" maxlength="16" aria-describedby="monthly-hint">
+                <p class="hint" id="monthly-hint">填應評稅的每月固定薪金。留空當作 0。</p>
+              </div>
+              <div class="field">
+                <label for="months">課稅年度內收取這筆薪金的月數</label>
+                <input id="months" inputmode="numeric" maxlength="2" value="12" aria-describedby="months-hint">
+                <p class="hint" id="months-hint">1 至 12。全年入息會用每月薪金乘以月數。</p>
+              </div>
+              <div class="field field-wide">
+                <label for="other-income">其他應評稅入息（全年，港元）</label>
+                <input id="other-income" inputmode="decimal" maxlength="16" aria-describedby="other-income-hint">
+                <p class="hint" id="other-income-hint">例如花紅、佣金、應評稅津貼。這部分不會自動計算強積金。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="retirement-heading">
+            <p class="section-kicker">退休供款</p>
+            <h2 id="retirement-heading">強積金或認可職業退休計劃</h2>
+            <fieldset class="choices">
+              <legend>供款種類</legend>
+              <label class="choice"><input type="radio" name="scheme" value="mpf-estimate" checked> 強積金，按每月薪金計算強制性供款</label>
+              <label class="choice"><input type="radio" name="scheme" value="mpf-actual"> 強積金，填寫今年已付的強制性供款</label>
+              <label class="choice"><input type="radio" name="scheme" value="rors"> 認可職業退休計劃</label>
+              <label class="choice"><input type="radio" name="scheme" value="none"> 不適用</label>
+            </fieldset>
+            <p class="hint">預設按每月有關入息計算。僱員供款率是 5%。每月有關入息低於 7,100 元，僱員無須供款；高於 30,000 元，每月強制性供款為 1,500 元。每年可扣上限是 18,000 元。自願性供款一般不可在這裡扣除；存入可扣稅自願性供款帳戶的金額，請填在下方另一欄。</p>
+            <div class="form-grid">
+              <div class="field field-wide" data-who="taxpayer" data-show-scheme="mpf-estimate mpf-actual rors">
+                <label class="check" for="mpf-liable"><input id="mpf-liable" type="checkbox" checked> 我須以僱員身分作強制性供款（一般是年滿 18 歲而未滿 65 歲）</label>
+              </div>
+              <div class="field field-wide" data-who="taxpayer" data-show-scheme="mpf-estimate">
+                <label for="mpf-additional">其他月份已付的強制性供款（港元）</label>
+                <input id="mpf-additional" inputmode="decimal" maxlength="16" aria-describedby="mpf-additional-hint">
+                <p class="hint" id="mpf-additional-hint">花紅在支付的月份計入有關入息，並受該月最高有關入息限制。如需一併扣除，填該部分的強制性供款。全年連同上面的供款仍以 18,000 元為上限。</p>
+              </div>
+              <div class="field field-wide" data-who="taxpayer" data-show-scheme="mpf-actual" hidden>
+                <label for="mpf-actual">今年已付的強積金強制性供款（港元）</label>
+                <input id="mpf-actual" inputmode="decimal" maxlength="16" aria-describedby="mpf-actual-hint">
+                <p class="hint" id="mpf-actual-hint">只填強制性供款，不要填一般自願性供款。多於一份受僱工作時，合計仍不可超過 18,000 元。</p>
+              </div>
+              <div class="field field-wide" data-who="taxpayer" data-show-scheme="rors" hidden>
+                <label for="rors-paid">今年向認可職業退休計劃支付的供款（港元）</label>
+                <input id="rors-paid" inputmode="decimal" maxlength="16" aria-describedby="rors-hint">
+                <p class="hint" id="rors-hint">可扣金額取你的供款、按強積金條例就每月薪金計算的強制性供款，以及 18,000 元，三者中最低的一項。同時參加強積金和職業退休計劃的，通常只可扣強積金強制性供款，請改選強積金。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="status-heading">
+            <p class="section-kicker">免稅額</p>
+            <h2 id="status-heading">身分與受養人</h2>
+            <div class="field">
+              <label for="status">評稅身分</label>
+              <select id="status">
+                <option value="single">單身，或已婚而這次只計算自己的基本免稅額</option>
+                <option value="married-sole">已婚，配偶沒有應課薪俸稅入息</option>
+                <option value="single-parent">單親</option>
+                <option value="separate">已婚，只計算自己（配偶另行評稅，不在本頁）</option>
+                <option value="compare">已婚，比較分開評稅和合併評稅</option>
+              </select>
+            </div>
+            <p class="hint">已婚人士免稅額是 290,000 元，會代替基本免稅額 145,000 元，不能同時享有。配偶沒有應課薪俸稅入息時，無須合併評稅。夫妻都有薪俸入息時，合併評稅要兩人同意，而且只在稅款較低時才會採用。單親免稅額是 145,000 元，須在該年不屬已婚，並且已就受照顧的子女獲得子女免稅額；結婚、離婚、喪偶或開始分居的那一個課稅年度不能申索。</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="children">子女人數（最多 9 名）</label>
+                <input id="children" inputmode="numeric" maxlength="2" aria-describedby="children-hint">
+                <p class="hint" id="children-hint">每名 140,000 元。未婚，並且未滿 18 歲，或 18 至未滿 25 歲並接受全日制教育，或因身體或精神問題無能力工作。</p>
+              </div>
+              <div class="field">
+                <label for="additional-children">其中可享額外子女免稅額的人數</label>
+                <input id="additional-children" inputmode="numeric" maxlength="2" aria-describedby="additional-children-hint">
+                <p class="hint" id="additional-children-hint">由 2026/27 起，課稅年度終結時未滿兩歲、並於 2025年4月1日或之後出生的子女，可再加 140,000 元。人數不可多於子女人數。</p>
+              </div>
+              <div class="field">
+                <label for="siblings">供養兄弟姊妹人數</label>
+                <input id="siblings" inputmode="numeric" maxlength="2" aria-describedby="siblings-hint">
+                <p class="hint" id="siblings-hint">每名 37,500 元。須未婚，年齡及就學或無能力工作的條件與子女相若，並由你或配偶獨力或主力供養。</p>
+              </div>
+              <div class="field">
+                <label for="disabled-dependants">傷殘受養人人數</label>
+                <input id="disabled-dependants" inputmode="numeric" maxlength="2" aria-describedby="disabled-hint">
+                <p class="hint" id="disabled-hint">每名另加 75,000 元。受養人須合資格領取政府傷殘津貼，並且是配偶、子女，或你或配偶的父母、祖父母、外祖父母或兄弟姊妹。</p>
+              </div>
+              <div class="field">
+                <label for="parent-higher">父母、祖父母或外祖父母：60 歲或以上，或未滿 60 歲但合資格申索傷殘津貼</label>
+                <input id="parent-higher" inputmode="numeric" maxlength="2" aria-describedby="parent-hint">
+                <p class="hint" id="parent-hint">每名 55,000 元。受養人須通常在香港居住，並連續同住至少 6 個月（無須付出十足費用），或你或配偶該年供養不少於 12,000 元。</p>
+              </div>
+              <div class="field">
+                <label for="parent-higher-extra">其中全年連續同住、可加額外免稅額的人數</label>
+                <input id="parent-higher-extra" inputmode="numeric" maxlength="2" aria-describedby="parent-extra-hint">
+                <p class="hint" id="parent-extra-hint">每名再加 55,000 元。須該年全年連續同住，而且沒有付出十足費用。</p>
+              </div>
+              <div class="field">
+                <label for="parent-mid">父母、祖父母或外祖父母：55 歲至未滿 60 歲</label>
+                <input id="parent-mid" inputmode="numeric" maxlength="2">
+                <p class="hint">每名 27,500 元。不適用於已計入上一欄「合資格申索傷殘津貼」的受養人。</p>
+              </div>
+              <div class="field">
+                <label for="parent-mid-extra">其中全年連續同住、可加額外免稅額的人數</label>
+                <input id="parent-mid-extra" inputmode="numeric" maxlength="2">
+                <p class="hint">每名再加 27,500 元。</p>
+              </div>
+              <div class="field">
+                <label for="care-recipients">改以長者住宿照顧開支申索的人數</label>
+                <input id="care-recipients" inputmode="numeric" maxlength="2" aria-describedby="care-hint">
+                <p class="hint" id="care-hint">每名每年上限 110,000 元。同一人不可同時享有供養父母、祖父母或外祖父母免稅額。請勿把這幾位再填進上面的人數。</p>
+              </div>
+              <div class="field">
+                <label for="care-amount">長者住宿照顧開支總額（港元）</label>
+                <input id="care-amount" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field field-wide">
+                <label class="check" for="personal-disability"><input id="personal-disability" type="checkbox"> 我合資格領取政府傷殘津貼（傷殘人士免稅額 75,000 元）</label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="spouse-panel" hidden aria-labelledby="spouse-heading">
+            <p class="section-kicker">配偶</p>
+            <h2 id="spouse-heading">配偶的入息與扣除</h2>
+            <p class="hint">只在比較分開評稅和合併評稅時使用。兩人都要有應課薪俸稅入息。受養人免稅額會整筆撥給合計稅款較低的一方；子女免稅額必須由其中一方申索全部子女。本工具不會把不同受養人拆開給兩人。</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="spouse-monthly">配偶每月薪金（港元）</label>
+                <input id="spouse-monthly" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-months">月數</label>
+                <input id="spouse-months" inputmode="numeric" maxlength="2" value="12">
+              </div>
+              <div class="field field-wide">
+                <label for="spouse-other-income">配偶其他應評稅入息（全年，港元）</label>
+                <input id="spouse-other-income" inputmode="decimal" maxlength="16">
+              </div>
+            </div>
+            <fieldset class="choices">
+              <legend>配偶的供款種類</legend>
+              <label class="choice"><input type="radio" name="spouse-scheme" value="mpf-estimate" checked> 強積金，按每月薪金計算</label>
+              <label class="choice"><input type="radio" name="spouse-scheme" value="mpf-actual"> 強積金，填寫已付強制性供款</label>
+              <label class="choice"><input type="radio" name="spouse-scheme" value="rors"> 認可職業退休計劃</label>
+              <label class="choice"><input type="radio" name="spouse-scheme" value="none"> 不適用</label>
+            </fieldset>
+            <div class="form-grid">
+              <div class="field field-wide" data-who="spouse" data-show-scheme="mpf-estimate mpf-actual rors">
+                <label class="check" for="spouse-mpf-liable"><input id="spouse-mpf-liable" type="checkbox" checked> 配偶須以僱員身分作強制性供款</label>
+              </div>
+              <div class="field" data-who="spouse" data-show-scheme="mpf-estimate">
+                <label for="spouse-mpf-additional">配偶其他強制性供款（港元）</label>
+                <input id="spouse-mpf-additional" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field" data-who="spouse" data-show-scheme="mpf-actual">
+                <label for="spouse-mpf-actual">配偶已付強積金強制性供款（港元）</label>
+                <input id="spouse-mpf-actual" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field" data-who="spouse" data-show-scheme="rors">
+                <label for="spouse-rors-paid">配偶職業退休計劃供款（港元）</label>
+                <input id="spouse-rors-paid" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-outgoings">配偶的支出及開支（港元）</label>
+                <input id="spouse-outgoings" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-education">配偶的個人進修開支（港元）</label>
+                <input id="spouse-education" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-donations">配偶的認可慈善捐款（港元）</label>
+                <input id="spouse-donations" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-home-loan">配偶的居所貸款利息（港元）</label>
+                <input id="spouse-home-loan" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label class="check" for="spouse-home-loan-extra"><input id="spouse-home-loan-extra" type="checkbox"> 配偶選擇居所貸款利息額外限額</label>
+              </div>
+              <div class="field" data-show-check="spouse-home-loan-extra" hidden>
+                <label for="spouse-home-loan-extra-cap">配偶可享的額外限額（最高 20,000）</label>
+                <input id="spouse-home-loan-extra-cap" inputmode="decimal" maxlength="16" value="20000">
+              </div>
+              <div class="field">
+                <label for="spouse-rent">配偶的住宅租金（港元）</label>
+                <input id="spouse-rent" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label class="check" for="spouse-rent-extra"><input id="spouse-rent-extra" type="checkbox"> 配偶選擇住宅租金額外限額</label>
+              </div>
+              <div class="field" data-show-check="spouse-rent-extra" hidden>
+                <label for="spouse-rent-extra-cap">配偶可享的額外限額（最高 20,000）</label>
+                <input id="spouse-rent-extra-cap" inputmode="decimal" maxlength="16" value="20000">
+              </div>
+              <div class="field">
+                <label for="spouse-vhis-1">配偶的自願醫保保費，受保人 1</label>
+                <input id="spouse-vhis-1" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-vhis-2">受保人 2</label>
+                <input id="spouse-vhis-2" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-vhis-3">受保人 3</label>
+                <input id="spouse-vhis-3" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-vhis-4">受保人 4</label>
+                <input id="spouse-vhis-4" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-tvc">配偶的可扣稅強積金自願性供款（港元）</label>
+                <input id="spouse-tvc" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-annuity">配偶的合資格年金保費（港元）</label>
+                <input id="spouse-annuity" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="spouse-ars">配偶申索的輔助生育服務開支（港元）</label>
+                <input id="spouse-ars" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field field-wide">
+                <label class="check" for="spouse-personal-disability"><input id="spouse-personal-disability" type="checkbox"> 配偶合資格領取政府傷殘津貼</label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="deduction-heading">
+            <p class="section-kicker">扣除</p>
+            <h2 id="deduction-heading">其他扣除</h2>
+            <p class="hint">金額填你今年已付、並且符合資格的淨額。已獲僱主、政府或保險發還的部分不要計算在內。扣除額合計不會超過入息。</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="outgoings">完全、純粹及必須的支出及開支（港元）</label>
+                <input id="outgoings" inputmode="decimal" maxlength="16" aria-describedby="outgoings-hint">
+                <p class="hint" id="outgoings-hint">條件很嚴格，私人或家庭開支、資本開支一般不可扣。</p>
+              </div>
+              <div class="field">
+                <label for="education">個人進修開支（港元）</label>
+                <input id="education" inputmode="decimal" maxlength="16" aria-describedby="education-hint">
+                <p class="hint" id="education-hint">每年上限 100,000 元。課程須為取得或維持受僱資格而修讀。</p>
+              </div>
+              <div class="field">
+                <label for="donations">認可慈善捐款（港元）</label>
+                <input id="donations" inputmode="decimal" maxlength="16" aria-describedby="donations-hint">
+                <p class="hint" id="donations-hint">總額少於 100 元不可扣。上限是（入息減去上面的支出及開支）的 35%，不減去強積金、個人進修或其他特惠扣除。本工具沒有計算折舊免稅額，也不把捐款轉給配偶。</p>
+              </div>
+              <div class="field">
+                <label for="home-loan">居所貸款利息（港元）</label>
+                <input id="home-loan" inputmode="decimal" maxlength="16" aria-describedby="loan-hint">
+                <p class="hint" id="loan-hint">基本上限 100,000 元，最多 20 個課稅年度。只填你可申索的份額。與住宅租金同一期間通常不能同時申索。</p>
+              </div>
+              <div class="field">
+                <label class="check" for="home-loan-extra"><input id="home-loan-extra" type="checkbox"> 選擇居所貸款利息額外限額</label>
+                <p class="hint">須與 2023年10月25日或之後出生、該年有任何時間未滿 18 歲的子女同住，利息多於基本限額，並以書面選擇使用額外限額。聯名業主的額外限額要按業權比例減少。</p>
+              </div>
+              <div class="field" data-show-check="home-loan-extra" hidden>
+                <label for="home-loan-extra-cap">你可享的額外限額（最高 20,000）</label>
+                <input id="home-loan-extra-cap" inputmode="decimal" maxlength="16" value="20000">
+              </div>
+              <div class="field">
+                <label for="rent">住宅租金（港元）</label>
+                <input id="rent" inputmode="decimal" maxlength="16" aria-describedby="rent-hint">
+                <p class="hint" id="rent-hint">基本上限 100,000 元。租約一般須已加蓋印花，處所須是你在香港的主要居所。業主是你或同住配偶、公共租住房屋，或僱主提供居所等情況，通常不能扣除。</p>
+              </div>
+              <div class="field">
+                <label class="check" for="rent-extra"><input id="rent-extra" type="checkbox"> 選擇住宅租金額外限額</label>
+                <p class="hint">同住子女的條件與居所貸款利息額外限額相同。多於一名租客，或夫妻都選擇額外限額時，額外限額要分攤，二人合計的額外限額是 20,000 元。</p>
+              </div>
+              <div class="field" data-show-check="rent-extra" hidden>
+                <label for="rent-extra-cap">你可享的額外限額（最高 20,000）</label>
+                <input id="rent-extra-cap" inputmode="decimal" maxlength="16" value="20000">
+              </div>
+              <div class="field">
+                <label for="vhis-1">自願醫保合資格保費，受保人 1（港元）</label>
+                <input id="vhis-1" inputmode="decimal" maxlength="16" aria-describedby="vhis-hint">
+                <p class="hint" id="vhis-hint">每名受保人上限 8,000 元。受保人須是你或指明親屬。</p>
+              </div>
+              <div class="field">
+                <label for="vhis-2">受保人 2</label>
+                <input id="vhis-2" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="vhis-3">受保人 3</label>
+                <input id="vhis-3" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="vhis-4">受保人 4</label>
+                <input id="vhis-4" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="tvc">可扣稅強積金自願性供款（港元）</label>
+                <input id="tvc" inputmode="decimal" maxlength="16" aria-describedby="tvc-hint">
+                <p class="hint" id="tvc-hint">必須存入可扣稅自願性供款帳戶。與合資格年金保費合計上限 60,000 元，並且先扣這項供款。</p>
+              </div>
+              <div class="field">
+                <label for="annuity">合資格年金保費（港元）</label>
+                <input id="annuity" inputmode="decimal" maxlength="16">
+              </div>
+              <div class="field field-wide">
+                <label for="ars">輔助生育服務開支（港元）</label>
+                <input id="ars" inputmode="decimal" maxlength="16" aria-describedby="ars-hint">
+                <p class="hint" id="ars-hint">每年上限 100,000 元。已婚人士不論由誰申索，兩人合計也是 100,000 元。比較評稅時，本工具會按兩人填寫的比例把合計限於這個上限。</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="button" id="show-result">查看結果</button>
+            <button type="button" class="button button-quiet" id="reset-form">清除</button>
+            <button type="button" class="button button-quiet" data-example="pam39">示例：月薪 40,000 元</button>
+            <button type="button" class="button button-quiet" data-example="budget">示例：入息 380,000 元</button>
+            <button type="button" class="button button-quiet" data-example="parent">示例：單親及一名子女</button>
+            <button type="button" class="button button-quiet" data-example="couple">示例：夫妻比較</button>
+          </div>
+          <p class="hint">示例用來對照計算，不是你的稅額。重新載入頁面後，輸入的數字不會保留，也不會寫入這部裝置的儲存。</p>
+        </form>
+
+        <noscript>
+          <aside class="notice">
+            <h2>需要在瀏覽器內計算</h2>
+            <p>請啟用 JavaScript。計算只在這部裝置進行，不會把數字送到伺服器。</p>
+          </aside>
+        </noscript>
+
+        <section id="results" class="results" aria-live="polite" aria-labelledby="results-heading">
+          <div class="status">
+            <div>
+              <p class="status-label" id="results-heading">計算結果</p>
+              <p class="status-value" id="results-title">輸入入息後顯示</p>
+            </div>
+            <p id="results-intro">應繳薪俸稅、稅後入息和每月對照數字會顯示在這裡。課稅年度 2026/27 的稅款角分會捨去。每月數字是全年金額除以月數，四捨五入至角分，只供對照，不是稅務局的分期繳稅金額。</p>
+          </div>
+          <div id="results-body"></div>
+        </section>
+
+        <section class="grid" aria-label="範圍與沒有計算的項目">
           <article class="panel">
-            <p class="section-kicker">本版範圍</p>
-            <h2>先說明用途，暫不計算</h2>
+            <p class="section-kicker">本版計算</p>
+            <h2>僱員較常用的薪俸稅項目</h2>
             <ul>
-              <li>標明工具名稱與課稅年度 2026/27。</li>
-              <li>說明結果只供參考，並非稅務意見。</li>
-              <li>不列出稅率、免稅額或扣除額。</li>
+              <li>應評稅入息、強制性強積金或認可職業退休計劃供款。</li>
+              <li>基本、已婚人士、單親、子女及額外子女、兄弟姊妹、父母或祖父母、傷殘受養人和傷殘人士免稅額。</li>
+              <li>長者住宿照顧開支、個人進修、認可慈善捐款、居所貸款利息、住宅租金、自願醫保、可扣稅自願性供款、合資格年金保費、輔助生育服務開支。</li>
+              <li>累進稅率與兩級制標準稅率取其較低者。夫妻都有入息時，可比較分開評稅和合併評稅。</li>
             </ul>
           </article>
           <article class="panel">
-            <p class="section-kicker">資料位置</p>
-            <h2>只留在這部裝置</h2>
-            <p>
-              這是純靜態網頁，沒有伺服器端計算。
-              日後的薪俸稅與稅後工資，會在訪客自己的瀏覽器裡算出，不會把薪金送到網站伺服器。
-            </p>
+            <p class="section-kicker">沒有計算</p>
+            <h2>這些情況請不要靠本頁</h2>
+            <ul>
+              <li>個人入息課稅下的業務利潤和租金收入，以及暫繳稅。</li>
+              <li>僱主提供居所的租值、地域來源豁免、在外地已繳稅項的寬免、股份獎賞和股份認購權。</li>
+              <li>折舊免稅額，以及行業計劃按日計算的臨時僱員強積金。</li>
+              <li>多於一份工作時，按每一個月、每一份有關入息分開計算的強積金。請改填實付強制性供款。</li>
+              <li>把慈善捐款或其他扣除在夫妻之間轉移。輔助生育服務開支則會受兩人合計 100,000 元限制。</li>
+              <li>把不同受養人拆給夫妻二人。子女免稅額按法例須由一方申索全部子女。</li>
+            </ul>
           </article>
         </section>
 
-        <section class="status" aria-labelledby="calc-status-label">
-          <div>
-            <p class="status-label" id="calc-status-label">計算狀態</p>
-            <p class="status-value">尚未提供</p>
+        <section class="panel figures" aria-labelledby="figures-heading">
+          <p class="section-kicker">採用的款額</p>
+          <h2 id="figures-heading">2026/27 課稅年度</h2>
+          <div class="table-scroll">
+            <table class="breakdown">
+              <caption>本工具採用的免稅額、稅率和扣除上限</caption>
+              <tbody>
+                <tr><th scope="row">基本免稅額</th><td>$145,000</td></tr>
+                <tr><th scope="row">已婚人士免稅額</th><td>$290,000</td></tr>
+                <tr><th scope="row">單親免稅額</th><td>$145,000</td></tr>
+                <tr><th scope="row">子女免稅額（第 1 至第 9 名，每名）</th><td>$140,000</td></tr>
+                <tr><th scope="row">額外子女免稅額（每名）</th><td>$140,000</td></tr>
+                <tr><th scope="row">供養兄弟姊妹免稅額（每名）</th><td>$37,500</td></tr>
+                <tr><th scope="row">供養父母、祖父母或外祖父母（60 歲或以上，或未滿 60 歲但合資格申索傷殘津貼，每名）</th><td>$55,000</td></tr>
+                <tr><th scope="row">同上，55 歲至未滿 60 歲（每名）</th><td>$27,500</td></tr>
+                <tr><th scope="row">上述受養人全年同住的額外免稅額</th><td>與該受養人的免稅額相同</td></tr>
+                <tr><th scope="row">傷殘人士免稅額，以及傷殘受養人免稅額（每名）</th><td>各 $75,000</td></tr>
+                <tr><th scope="row">累進稅率</th><td>首 50,000 元 2%；其次 50,000 元 6%；其次 50,000 元 10%；其次 50,000 元 14%；餘額 17%</td></tr>
+                <tr><th scope="row">標準稅率</th><td>入息淨額首 5,000,000 元 15%，餘額 16%</td></tr>
+                <tr><th scope="row">應繳稅款</th><td>累進稅率與標準稅率取其較低者；角分捨去</td></tr>
+                <tr><th scope="row">強積金僱員強制性供款</th><td>有關入息的 5%；每月低於 7,100 元無須供款；每月最高有關入息 30,000 元；每年可扣上限 18,000 元</td></tr>
+                <tr><th scope="row">個人進修開支上限</th><td>$100,000</td></tr>
+                <tr><th scope="row">長者住宿照顧開支上限</th><td>每名 $110,000</td></tr>
+                <tr><th scope="row">居所貸款利息及住宅租金</th><td>基本各 $100,000；符合條件的額外限額各 $20,000</td></tr>
+                <tr><th scope="row">自願醫保合資格保費</th><td>每名受保人 $8,000</td></tr>
+                <tr><th scope="row">合資格年金保費及可扣稅強積金自願性供款</th><td>合計 $60,000</td></tr>
+                <tr><th scope="row">輔助生育服務開支</th><td>$100,000</td></tr>
+                <tr><th scope="row">認可慈善捐款</th><td>少於 $100 不可扣；上限為（入息 − 支出及開支）的 35%</td></tr>
+                <tr><th scope="row">2026/27 稅款寬減</th><td>沒有</td></tr>
+              </tbody>
+            </table>
           </div>
-          <p>
-            本版沒有輸入薪金的欄位，也不會算出稅款或稅後工資。
-            在稅率與免稅額完成核對之前，頁面不會顯示這些數字。
-          </p>
+        </section>
+
+        <section class="panel sources" aria-labelledby="sources-heading">
+          <p class="section-kicker">出處</p>
+          <h2 id="sources-heading">官方資料與查閱日期</h2>
+          <p>下列頁面於 <time datetime="2026-11-29">2026年11月29日</time> 查閱。連結會在新分頁開啟，這頁已輸入的數字會留在原分頁，直到你重新載入。</p>
+          <ul class="source-list">
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/" rel="noopener noreferrer">GovHK：薪俸稅及個人入息課稅</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/taxfiling/taxrates/salariesrates.htm" rel="noopener noreferrer">GovHK：薪俸稅及個人入息課稅稅率</a>（累進稅率、兩級制標準稅率、2026/27 臨近標準稅率的入息水平；寬減表沒有 2026/27）</li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/allowances/7years.htm" rel="noopener noreferrer">GovHK：免稅額款額</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/allowances/allowances.htm" rel="noopener noreferrer">GovHK：免稅額資格</a>（已婚人士免稅額取代基本免稅額、子女由一方申索、供養金額 12,000 元、單親免稅額）</li>
+            <li><a href="https://www.ird.gov.hk/chi/tax/budget.htm" rel="noopener noreferrer">稅務局：2026-27 年度財政預算案稅務措施</a>（2026年5月22日憲報）</li>
+            <li><a href="https://www.ird.gov.hk/chi/faq/budget2026_27.htm" rel="noopener noreferrer">稅務局：2026-27 年度財政預算案稅務措施常見問題</a></li>
+            <li><a href="https://www.ird.gov.hk/chi/pdf/pam61c.pdf" rel="noopener noreferrer">稅務局 PAM 61(c)：免稅額、扣除及稅率表</a>（2026年8月）</li>
+            <li><a href="https://www.ird.gov.hk/chi/pdf/ir1243.pdf" rel="noopener noreferrer">稅務局 IR1243：薪俸稅／個人入息課稅計算辦法說明</a></li>
+            <li><a href="https://www.ird.gov.hk/chi/pdf/pam39c.pdf" rel="noopener noreferrer">稅務局 PAM 39(c)：薪俸稅簡介（一）</a>（2026年5月；2026/27 基本免稅額 145,000 元的算例）</li>
+            <li><a href="https://www.ird.gov.hk/chi/pdf/pam40c.pdf" rel="noopener noreferrer">稅務局 PAM 40(c)：薪俸稅簡介（二）</a>（2026年5月；稅款角分的算式，以及扣除類別）</li>
+            <li><a href="https://www.ird.gov.hk/chi/pdf/2026/example2627.pdf" rel="noopener noreferrer">稅務局：2026/27 示例說明</a></li>
+            <li><a href="https://www.ird.gov.hk/chi/pdf/ind_jac.pdf" rel="noopener noreferrer">稅務局：合併評稅以及選擇個人入息課稅</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/salariestax/jointassessment.htm" rel="noopener noreferrer">GovHK：已婚人士及配偶分開評稅或合併評稅</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/mpf.htm" rel="noopener noreferrer">GovHK：強積金或認可職業退休計劃供款</a>（2020/21 及其後每年上限 18,000 元）</li>
+            <li><a href="https://www.gov.hk/tc/about/abouthk/factsheets/docs/mpf.pdf" rel="noopener noreferrer">GovHK 香港便覽：強制性公積金</a>（供款率 5%，每月最高有關入息 30,000 元，最低 7,100 元）</li>
+            <li><a href="https://www.fstb.gov.hk/tc/financial_ser/MPF-system.htm" rel="noopener noreferrer">財經事務及庫務局：強制性公積金制度</a></li>
+            <li><a href="https://www.labour.gov.hk/tc/public/pdf/wcp/OneMindEmployee_mpfrev.pdf" rel="noopener noreferrer">勞工處：建造業勞資同心保權益（僱員篇，2026年1月）</a>（一般僱員每月供款表）</li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/approveddonation.htm" rel="noopener noreferrer">GovHK：認可慈善捐款</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/selfeducation.htm" rel="noopener noreferrer">GovHK：個人進修開支</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/elderly.htm" rel="noopener noreferrer">GovHK：長者住宿照顧開支</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/homeloan.htm" rel="noopener noreferrer">GovHK：居所貸款利息</a></li>
+            <li><a href="https://www.ird.gov.hk/chi/tax/adc.htm" rel="noopener noreferrer">稅務局：居所貸款利息及住宅租金的額外限額</a></li>
+            <li><a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/annuity.htm" rel="noopener noreferrer">GovHK：合資格年金保費及可扣稅強積金自願性供款</a></li>
+            <li><a href="https://www.ird.gov.hk/chi/faq/vhis_qp.htm" rel="noopener noreferrer">稅務局：自願醫保合資格保費</a></li>
+            <li><a href="https://www.ird.gov.hk/chi/tax/ars.htm" rel="noopener noreferrer">稅務局：輔助生育服務開支</a></li>
+          </ul>
         </section>
       </div>
     </main>
+    <div class="result-dock" id="result-dock" hidden>
+      <div class="wrap dock-inner">
+        <p><span id="dock-label">應繳薪俸稅</span> <strong id="dock-tax"></strong></p>
+        <p><span id="dock-after-label">稅後入息</span> <strong id="dock-after"></strong></p>
+        <a href="#results">查看明細</a>
+      </div>
+    </div>
     <footer class="site-footer">
       <div class="wrap">
         <p>香港薪俸稅與稅後工資計算器 · 課稅年度 <span data-assessment-year>2026/27</span></p>
-        <p>結果僅供參考，並非稅務意見。</p>
+        <p>結果僅供參考，並非稅務意見。計算只在你的瀏覽器內進行。</p>
       </div>
     </footer>
+    <script src="tax-2026-27.js"></script>
     <script src="site.js"></script>
   </body>
 </html>
