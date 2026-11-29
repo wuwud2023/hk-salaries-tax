@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>香港薪俸稅與稅後工資計算器｜課稅年度 2026/27</title>
+    <meta name="description" content="香港薪俸稅與稅後工資計算器。第一個支援的課稅年度是 2026/27。結果僅供參考，並非稅務意見。計算只在訪客的瀏覽器內進行。">
+    <meta name="theme-color" content="#1f4d3a">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至主要內容</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <p class="brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#1f4d3a"/>
+            <rect x="7" y="9" width="18" height="3" rx="1.5" fill="#f4efe4"/>
+            <rect x="7" y="15" width="12" height="3" rx="1.5" fill="#d7c39a"/>
+            <rect x="7" y="21" width="8" height="3" rx="1.5" fill="#f4efe4"/>
+          </svg>
+          香港薪俸稅
+        </p>
+        <p class="year-pill">課稅年度 <span data-assessment-year>2026/27</span></p>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap hero">
+        <div>
+          <h1>香港薪俸稅與<br>稅後工資計算器</h1>
+          <p class="lede">
+            這個工具用來對照課稅年度 <span data-assessment-year>2026/27</span> 的薪俸稅與稅後工資。
+            計算只會在你的瀏覽器內進行，薪金與稅務資料不會上傳到伺服器。
+            現在是網站初版，尚未計算任何稅額。
+          </p>
+        </div>
+        <aside class="year-card">
+          <p class="year-kicker">課稅年度</p>
+          <p class="year-figure" data-assessment-year>2026/27</p>
+          <p class="year-note">第一個支援的課稅年度。<br>其後年度會另行加入。</p>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <aside class="notice" role="note">
+          <h2>結果僅供參考</h2>
+          <p>
+            本工具日後顯示的結果只供參考，並不構成稅務意見、法律意見或報稅指示，也不能代替稅務局的正式評稅。
+            作報稅或財務決定前，請查閱稅務局公布的資料，或諮詢合資格的專業人士。
+          </p>
+        </aside>
+
+        <section class="grid" aria-label="本版說明">
+          <article class="panel">
+            <p class="section-kicker">本版範圍</p>
+            <h2>先說明用途，暫不計算</h2>
+            <ul>
+              <li>標明工具名稱與課稅年度 2026/27。</li>
+              <li>說明結果只供參考，並非稅務意見。</li>
+              <li>不列出稅率、免稅額或扣除額。</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <p class="section-kicker">資料位置</p>
+            <h2>只留在這部裝置</h2>
+            <p>
+              這是純靜態網頁，沒有伺服器端計算。
+              日後的薪俸稅與稅後工資，會在訪客自己的瀏覽器裡算出，不會把薪金送到網站伺服器。
+            </p>
+          </article>
+        </section>
+
+        <section class="status" aria-labelledby="calc-status-label">
+          <div>
+            <p class="status-label" id="calc-status-label">計算狀態</p>
+            <p class="status-value">尚未提供</p>
+          </div>
+          <p>
+            本版沒有輸入薪金的欄位，也不會算出稅款或稅後工資。
+            在稅率與免稅額完成核對之前，頁面不會顯示這些數字。
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>香港薪俸稅與稅後工資計算器 · 課稅年度 <span data-assessment-year>2026/27</span></p>
+        <p>結果僅供參考，並非稅務意見。</p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>
